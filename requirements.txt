@@ -1,0 +1,13 @@
+# experiment code
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+openai>=1.40
+datasets
+sentence-transformers
+# model serving (Kaggle / Colab GPU only)
+vllm

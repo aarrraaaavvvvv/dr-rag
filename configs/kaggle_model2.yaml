@@ -1,0 +1,23 @@
+# Second model family (generality check). Reuses the full run's data, knowledge base, corruptions and judge:
+# the answering model is served on port 8001, Qwen (aux: judge, corruptions) stays on port 8000.
+run_dir: /kaggle/working/runs/model2
+cache_dir: /kaggle/working/cache
+seed: 2027
+llm:
+  base_urls: ["http://localhost:8001/v1"]
+  model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+  aux_base_urls: ["http://localhost:8000/v1"]
+  aux_model: Qwen/Qwen3-4B-Instruct-2507
+  system_prompt: "/no_think"      # Nemotron Nano reasoning switch; harmless if the model ignores it
+  cache_path: /kaggle/working/cache/llm.sqlite
+  workers: 48
+retrieval:
+  device: cuda:0
+  rerank_device: cuda:0
+faults:
+  seeds: [0]
+  secondary: {types: []}
+ablation:
+  faults: []
+maintenance:
+  policies: []

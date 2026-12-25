@@ -1,0 +1,25 @@
+# Pilot on Kaggle (2x T4): small, fast, all code paths. About 30-60 minutes.
+run_dir: /kaggle/working/runs/pilot
+cache_dir: /kaggle/working/cache
+data:
+  n_eval_per_dataset: 25
+  n_val_per_dataset: 15
+llm:
+  base_urls: ["http://localhost:8000/v1", "http://localhost:8001/v1"]
+  model: Qwen/Qwen3-4B-Instruct-2507
+  cache_path: /kaggle/working/cache/llm.sqlite
+  workers: 48
+retrieval:
+  device: cuda:0
+  rerank_device: cuda:1
+faults:
+  seeds: [0]
+calibration:
+  faults: [factual, contradiction, blurb_drift, okf_misedit]
+maintenance:
+  epochs: 5
+  update_epoch: 2
+  policies: [none, full, far]
+  seeds: [0]
+report:
+  window: [2, 3]

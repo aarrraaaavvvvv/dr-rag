@@ -1,0 +1,14 @@
+# Full experiment on Kaggle (2x T4). Resumable: rerun to continue.
+# Test questions are drawn with a different seed from the pilot, so the pilot (used for development) does not
+# overlap the reported test set.
+run_dir: /kaggle/working/runs/full
+cache_dir: /kaggle/working/cache
+seed: 2027
+llm:
+  base_urls: ["http://localhost:8000/v1", "http://localhost:8001/v1"]
+  model: Qwen/Qwen3-4B-Instruct-2507   # same fp16 model as the pilot
+  cache_path: /kaggle/working/cache/llm.sqlite
+  workers: 96
+retrieval:
+  device: cuda:0
+  rerank_device: cuda:1

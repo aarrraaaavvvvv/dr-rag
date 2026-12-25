@@ -1,0 +1,78 @@
+# Defaults for every run. Other configs override only what they change.
+run_dir: runs/default
+seed: 13
+
+data:
+  datasets: [hotpotqa, musique]
+  n_eval_per_dataset: 150
+  n_val_per_dataset: 40
+  hotpot_hf: hotpotqa/hotpot_qa
+  musique_hf: bdsaglam/musique
+
+llm:
+  provider: openai              # openai (vLLM or any OpenAI-compatible server) | gemini | mock
+  base_urls: ["http://localhost:8000/v1"]
+  model: Qwen/Qwen3-4B-Instruct-2507
+  aux_model: null               # null = same as model (judge, blurbs, OKF enrichment, corruptions)
+  temperature: 0.0
+  max_output_tokens: 256
+  json_mode: true
+  disable_thinking: true
+  workers: 32                   # concurrent requests
+  rpm: 0                        # 0 = no client-side rate limit
+  timeout: 300
+
+retrieval:
+  embed_backend: local          # local (sentence-transformers) | hash (offline test)
+  embed_model: BAAI/bge-small-en-v1.5
+  rerank_backend: local         # local (cross-encoder) | overlap (offline test)
+  rerank_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  device: null                  # e.g. cuda:1 to keep embeddings off the GPU that serves the LLM
+  k_channel: 20
+  k_final: 5
+  k_rewrite: 10
+
+okf:
+  coverage_supporting: 0.65     # share of supporting-entity titles that get a concept file
+  coverage_other: 0.15          # share of other titles
+  verified_share: 0.5
+  concepts_k: 2
+  created: "2026-11-01T00:00:00Z"
+  stale_after_days: 180
+  now: "2027-01-15T00:00:00Z"
+
+crag:
+  upper: 0.7
+  lower: 0.3
+
+faults:
+  types: [factual, numeric, relevance, contradiction, outage, rerank_timeout, stale_index, blurb_drift,
+          okf_stale, okf_missing, okf_misedit]
+  rho_main: 0.3
+  seeds: [0, 1]
+  secondary:
+    types: [factual, contradiction, blurb_drift, okf_misedit]
+    rho_low: 0.1
+
+calibration:
+  seed: 99
+  faults: [factual, contradiction, outage, stale_index, blurb_drift, okf_misedit]
+
+systems: [B1, B2, B3, B4, B5, B6, DRRAG]
+
+ablation:
+  faults: [factual, contradiction, blurb_drift, okf_misedit]
+  variants: [no_track, no_channel, no_suff, threshold_only]
+
+maintenance:
+  epochs: 10
+  update_epoch: 3
+  rho: 0.3
+  full_every: 3
+  monitor_quantile: 0.05
+  policies: [none, full, far, far_ts, far_mon]
+  seeds: [0, 1]
+
+report:
+  window_faults: [factual, contradiction, blurb_drift, okf_misedit]
+  window: [3, 5]                # zero-based epochs with the fault active in Fig. 2
